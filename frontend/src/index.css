@@ -1,0 +1,118 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --bg-app: #f5f7fa;
+  --bg-card: #ffffff;
+  --bg-subcard: #f8fafc;
+  --bg-input: #ffffff;
+  --border-card: #e2e8f0;
+  --text-primary: #0f172a;
+}
+
+html.dark {
+  color-scheme: dark;
+  --bg-app: #090d16;
+  --bg-card: #111827;
+  --bg-subcard: #161f31;
+  --bg-input: #0b111e;
+  --border-card: rgba(255, 255, 255, 0.08);
+  --text-primary: #f8fafc;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(100, 116, 139, 0.25);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(100, 116, 139, 0.45);
+  }
+}
+
+@layer components {
+  .study-cover {
+    background-color: #073936;
+    background-image: linear-gradient(#ffffff06 1px, transparent 1px),
+      linear-gradient(90deg, #ffffff06 1px, transparent 1px),
+      radial-gradient(ellipse at 100% 0%, #12756b, transparent 64%),
+      radial-gradient(ellipse at 0% 100%, #102337, transparent 68%);
+    background-size: 48px 48px, 48px 48px, auto, auto;
+  }
+  .sf-card {
+    @apply bg-white dark:bg-[#111827]/95
+           border border-slate-200/90 dark:border-white/[0.08]
+           rounded-2xl
+           shadow-[0_1px_3px_rgba(15,23,42,0.05),0_10px_28px_-8px_rgba(15,23,42,0.06)]
+           dark:shadow-[0_8px_30px_rgba(0,0,0,0.4)];
+  }
+
+  .sf-card-hover {
+    @apply bg-white dark:bg-[#111827]/95
+           border border-slate-200/90 dark:border-white/[0.08]
+           rounded-2xl
+           shadow-[0_1px_3px_rgba(15,23,42,0.05),0_10px_28px_-8px_rgba(15,23,42,0.06)]
+           dark:shadow-[0_8px_30px_rgba(0,0,0,0.4)]
+           transition duration-200
+           hover:border-teal-500/45 dark:hover:border-teal-400/35
+           hover:-translate-y-0.5
+           hover:shadow-[0_12px_30px_-8px_rgba(13,148,136,0.16)]
+           dark:hover:shadow-[0_14px_34px_rgba(0,0,0,0.5)];
+  }
+
+  .sf-subcard {
+    @apply bg-slate-50/90 dark:bg-white/[0.03]
+           border border-slate-200/80 dark:border-white/[0.06]
+           rounded-xl;
+  }
+
+  .sf-input {
+    @apply w-full bg-white dark:bg-[#0b111e]
+           border border-slate-300 dark:border-white/[0.12]
+           rounded-xl px-3.5 py-2.5
+           text-slate-900 dark:text-slate-100
+           placeholder-slate-400 dark:placeholder-slate-500 text-sm
+           focus:outline-none focus:ring-2 focus:ring-teal-500/30 focus:border-teal-600
+           dark:focus:border-teal-400 transition;
+  }
+
+  .btn-primary {
+    @apply bg-teal-700 hover:bg-teal-800
+           disabled:opacity-50 disabled:cursor-not-allowed
+           text-white font-semibold py-2.5 px-4 rounded-xl transition duration-150 text-sm
+           shadow-sm hover:shadow-md
+           flex items-center justify-center gap-2 cursor-pointer;
+  }
+
+  .btn-secondary {
+    @apply bg-white dark:bg-white/[0.05]
+           hover:bg-slate-100 dark:hover:bg-white/[0.1]
+           border border-slate-200 dark:border-white/[0.1]
+           disabled:opacity-50 disabled:cursor-not-allowed
+           text-slate-700 dark:text-slate-200 font-medium py-2 px-3.5 rounded-xl transition text-sm
+           flex items-center justify-center gap-2 cursor-pointer;
+  }
+
+  .sf-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
